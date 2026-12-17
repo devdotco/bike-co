@@ -8,7 +8,9 @@ import sanitizeHtml from "sanitize-html";
  * many tenants, so its output is treated as untrusted.
  */
 const BASE = (process.env.PAYLOAD_URL || "https://payload.dev.co").replace(/\/$/, "");
-const TENANT = process.env.PAYLOAD_TENANT_ID || "";
+// Default to the bike-co tenant: /blog is prerendered in the Docker build, and if Coolify ever
+// stops passing the env at build time an empty id would bake "launching soon" into the deploy.
+const TENANT = process.env.PAYLOAD_TENANT_ID || "51";
 /** payload.dev.co sits behind Cloudflare, which 403s (error 1010) a request without a browser-ish User-Agent. */
 const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";

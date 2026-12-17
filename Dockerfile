@@ -11,7 +11,7 @@ COPY . .
 # Read at build time for the blog's static params and sitemap; runtime values
 # (set in Coolify) take over on the next revalidation.
 ARG PAYLOAD_URL=https://payload.dev.co
-ARG PAYLOAD_TENANT_ID=
+ARG PAYLOAD_TENANT_ID=51
 ENV PAYLOAD_URL=$PAYLOAD_URL PAYLOAD_TENANT_ID=$PAYLOAD_TENANT_ID NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
